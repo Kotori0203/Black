@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翡翠行情助手 - 專業珠寶鑑定</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --jade-dark: #06211A;
+            --jade-gold: #C5A059;
+            --jade-light: #E0E7E1;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Serif TC', serif;
+            background-color: var(--jade-dark);
+            color: var(--jade-light);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #F1D9A7 50%, #B38B45 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--jade-gold), transparent);
+            box-shadow: 0 0 15px var(--jade-gold);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .nav-active {
+            color: var(--jade-gold);
+        }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen relative pb-20">
+
+    <header class="p-6 sticky top-0 z-50 bg-[#06211A]/80 backdrop-blur-md flex justify-between items-center border-b border-white/10">
+        <div>
+            <h1 class="text-xl font-bold tracking-widest gold-gradient">翡翠行情助手</h1>
+            <p class="text-[10px] text-gray-400 uppercase tracking-tighter">Jadeite Intelligent Analytics</p>
+        </div>
+        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center">
+            <i class="fa-solid fa-user-shield text-sm text-[#C5A059]"></i>
+        </div>
+    </header>
+
+    <main class="p-4 space-y-8">
+        
+        <section id="dashboard">
+            <div class="flex justify-between items-end mb-4">
+                <h2 class="text-lg font-semibold border-l-4 border-[#C5A059] pl-3">市場快訊</h2>
+                <span class="text-xs text-gray-500">最新動態</span>
+            </div>
+            <div class="space-y-3">
+                <div class="glass-card p-3 rounded-xl">
+                    <p class="text-xs text-[#C5A059] mb-1">拍賣快訊</p>
+                    <p class="text-sm font-semibold text-white">香港春拍再創新高！滿綠玻璃種翡翠珠鍊以 6,200 萬天價成交</p>
+                </div>
+                <div class="glass-card p-3 rounded-xl">
+                    <p class="text-xs text-[#C5A059] mb-1">原石市場</p>
+                    <p class="text-sm font-semibold text-white">平洲玉器街傳喜訊：8公斤木那場口原石一刀切出高冰帝王綠！</p>
+                </div>
+                <div class="glass-card p-3 rounded-xl">
+                    <p class="text-xs text-[#C5A059] mb-1">產業動向</p>
+                    <p class="text-sm font-semibold text-white">翡翠市場最新消息：緬甸公盤前瞻，高品質毛料預估看漲 15%</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="scanner" class="space-y-4">
+            <h2 class="text-lg font-semibold border-l-4 border-[#C5A059] pl-3">專業拍照比對</h2>
+            <div id="dropzone" class="relative overflow-hidden aspect-square rounded-2xl border-2 border-dashed border-white/20 bg-white/5 flex flex-col items-center justify-center transition-all">
+                <div id="scanOverlay" class="hidden absolute inset-0 z-10">
+                    <div class="scan-line relative"></div>
+                    <div class="absolute inset-0 bg-[#C5A059]/10 animate-pulse"></div>
+                </div>
+                
+                <img id="previewImg" class="hidden absolute inset-0 w-full h-full object-cover" />
+                
+                <div id="uploadUI" class="text-center space-y-3 z-20">
+                    <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-camera text-2xl text-[#C5A059]"></i>
+                    </div>
+                    <p class="text-sm text-gray-300">上傳或拖入翡翠原石照片</p>
+                    <button onclick="document.getElementById('fileInput').click()" class="bg-[#C5A059] text-black px-6 py-2 rounded-full font-bold text-xs uppercase tracking-widest active:scale-95 transition">開始鑑定</button>
+                </div>
+                <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="handleUpload(event)">
+            </div>
+
+            <div id="resultCard" class="hidden glass-card rounded-2xl p-5 border-[#C5A059]/30">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-[#C5A059]">分析結果：烏雞種</h3>
+                        <p class="text-xs text-gray-400 italic">Black Jadeite Analysis</p>
+                    </div>
+                    <span class="bg-white/10 px-3 py-1 rounded text-xs">匹配度 98.4%</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 text-sm">品質等級</span>
+                        <span class="text-white font-semibold">特級 (冰種底)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 text-sm">估價區間</span>
+                        <span class="text-emerald-400 font-bold">NT$ 85,000 - 120,000</span>
+                    </div>
+                    <div class="pt-2 border-t border-white/10">
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            <i class="fa-solid fa-quote-left mr-2"></i>
+                            此物件色澤分佈均勻，肉質細膩，在強光下透光度極佳。黑色部分呈點狀及雲霧狀分佈，具有極高的收藏與觀賞價值。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pedia" class="pb-10">
+            <h2 class="text-lg font-semibold border-l-4 border-[#C5A059] pl-3 mb-4">翡翠百科圖鑑</h2>
+            <div class="space-y-4">
+                <div class="glass-card rounded-xl overflow-hidden cursor-pointer" onclick="toggleDetails('detail-black')">
+                    <div class="flex items-center p-4">
+                        <div class="w-16 h-16 rounded-lg bg-gray-800 flex-shrink-0 mr-4 flex items-center justify-center text-gray-500">
+                             <i class="fa-solid fa-gem text-2xl"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold">烏雞種 (Black Jadeite)</h4>
+                            <p class="text-xs text-gray-500">深邃如墨，內斂奢華</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-gray-500 transition-transform" id="icon-black"></i>
+                    </div>
+                    <div id="detail-black" class="hidden px-4 pb-4 space-y-4 border-t border-white/5 pt-4">
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-black/40 p-3 rounded-lg">
+                                <p class="text-[10px] text-gray-500 uppercase">特級</p>
+                                <p class="text-xs font-bold text-white">冰種黑冰</p>
+                                <p class="text-[10px] text-emerald-400">NT$ 5萬+</p>
+                            </div>
+                            <div class="bg-black/40 p-3 rounded-lg">
+                                <p class="text-[10px] text-gray-500 uppercase">一級</p>
+                                <p class="text-xs font-bold text-white">糯冰種黑</p>
+                                <p class="text-[10px] text-emerald-400">NT$ 1-3萬</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-normal">
+                            主要成分為硬玉，因含有細微的碳質點與石墨感而顯黑色。過去被視為雜質，近年因其如水墨畫般的意境在文玩界走紅。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[#06211A]/95 backdrop-blur-xl border-t border-white/10 px-8 py-3 flex justify-between items-center z-50">
+        <button class="nav-active flex flex-col items-center">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1">首頁</span>
+        </button>
+        <button class="text-gray-500 flex flex-col items-center">
+            <i class="fa-solid fa-chart-line text-lg"></i>
+            <span class="text-[10px] mt-1">行情</span>
+        </button>
+        <button class="text-gray-500 flex flex-col items-center">
+            <i class="fa-solid fa-book-open text-lg"></i>
+            <span class="text-[10px] mt-1">百科</span>
+        </button>
+        <button class="text-gray-500 flex flex-col items-center">
+            <i class="fa-solid fa-circle-info text-lg"></i>
+            <span class="text-[10px] mt-1">珍藏</span>
+        </button>
+    </nav>
+
+    <script>
+        function handleUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImg = document.getElementById('previewImg');
+                const uploadUI = document.getElementById('uploadUI');
+                const scanOverlay = document.getElementById('scanOverlay');
+                const resultCard = document.getElementById('resultCard');
+
+                // 隱藏上傳 UI，顯示預覽
+                uploadUI.classList.add('hidden');
+                previewImg.src = e.target.result;
+                previewImg.classList.remove('hidden');
+                
+                // 啟動掃描動畫
+                scanOverlay.classList.remove('hidden');
+                
+                // 模擬系統處理時間 (移除 AI 字樣)
+                setTimeout(() => {
+                    scanOverlay.classList.add('hidden');
+                    resultCard.classList.remove('hidden');
+                    resultCard.scrollIntoView({ behavior: 'smooth' });
+                }, 2500);
+            }
+            reader.readAsDataURL(file);
+        }
+
+        function toggleDetails(id) {
+            const detail = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id.split('-')[1]);
+            const isHidden = detail.classList.contains('hidden');
+            
+            detail.classList.toggle('hidden');
+            icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+    </script>
+</body>
+</html>
